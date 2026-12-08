@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電腦資訊社｜網咖無碟系統・電腦維修・工作室網路架構・台灣 SK5 節點</title>
+<meta name="description" content="網咖無碟系統維護、電腦維修與系統安裝、工作室 MikroTik RouterOS 網路架構、台灣遊戲 SOCKS5 節點、臉書衝粉與養號帳號。雙北到場，其他地區遠端，報價透明。">
+<style>
+:root{--bg:#07080b;--tx:#e8eef8;--mt:#8b95ab;--dm:#5d677d;--ln:#1b2030;--ln2:#252b3d;
+--ac:#3ee0ff;--ac2:#8f6bff;--ok:#34d399;--gd:#f5c451;--pk:#f472b6;--r:18px;
+--mo:ui-monospace,Menlo,Consolas,monospace;
+--sa:"Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sa)}
+body{font-size:16px;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+background:
+radial-gradient(900px 520px at 12% -8%,rgba(62,224,255,.17),transparent 62%),
+radial-gradient(760px 480px at 88% 3%,rgba(143,107,255,.17),transparent 60%),
+radial-gradient(1000px 700px at 50% 108%,rgba(52,211,153,.07),transparent 65%)
+}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.25;letter-spacing:-.02em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.wrap{width:min(1160px,92vw);margin-inline:auto}
+.nav{position:fixed;top:0;left:0;right:0;z-index:60}
+.nav{border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.nav.on{background:rgba(7,8,11,.82);border-bottom-color:var(--ln);backdrop-filter:blur(14px)}
+.ni{display:flex;align-items:center;gap:18px;height:70px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:16px}
+.mk{width:36px;height:36px;border-radius:10px;flex:0 0 auto}
+.mk{display:grid;place-items:center;background:linear-gradient(140deg,#7df0ff,#a99bff)}
+.mk{color:#05121a;font-family:var(--mo);font-weight:800;font-size:15px}
+.mk{box-shadow:0 6px 20px rgba(62,224,255,.25)}
+.brand small{display:block;font-family:var(--mo);font-size:10px;letter-spacing:.2em}
+.brand small{color:var(--dm);margin-top:-3px}
+.nl{display:flex;gap:24px;margin-left:auto;font-size:14.5px;color:var(--mt)}
+.nl a{padding:6px 0;transition:color .2s}
+.nl a:hover{color:var(--tx)}
+.bur{display:none;margin-left:auto;background:none;cursor:pointer}
+.bur{border:1px solid var(--ln2);border-radius:10px;width:42px;height:40px;padding:0}
+.bur span{display:block;width:18px;height:2px;background:var(--tx);margin:4px auto}
+.bur span{display:block;width:18px;height:2px;background:var(--tx);margin:4px auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.btn{padding:12px 22px;border-radius:12px;font-weight:700;font-size:15px;font-family:inherit}
+.btn{border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .25s}
+.bp{background:linear-gradient(120deg,#7df0ff,#a99bff);color:#05121a}
+.bp{box-shadow:0 8px 26px rgba(62,224,255,.22)}
+.bp:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(62,224,255,.32)}
+.bg{border-color:var(--ln2);color:var(--tx);background:rgba(255,255,255,.02)}
+.bg:hover{border-color:var(--ac);color:#bff6ff;background:rgba(62,224,255,.07)}
+.ncta{margin-left:8px;padding:10px 18px;font-size:14px}
+.hero{padding:148px 0 68px}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:9px;font-family:var(--mo);font-size:12px}
+.badge{color:#b8c6db;border:1px solid var(--ln2);background:rgba(255,255,255,.03)}
+.badge{padding:7px 14px;border-radius:999px;margin-bottom:22px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.dot{box-shadow:0 0 0 4px rgba(52,211,153,.14)}
+.hero h1{font-size:clamp(2.1rem,4.5vw,3.6rem);font-weight:800;letter-spacing:-.035em;line-height:1.16}
+.gr{background:linear-gradient(100deg,#9bf6ff,#7bd7ff 34%,#a78bff 72%,#ff9ad5)}
+.gr{-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin-top:22px;font-size:17.5px;line-height:1.9;color:var(--mt);max-width:56ch}
+.lead b{color:#d6e2f2;font-weight:600}
+.acts{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.hmeta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px}
+.hmeta{font-size:12.5px;font-family:var(--mo);color:var(--dm)}
+.hmeta i{font-style:normal;color:var(--ok);margin-right:7px}
+.term{border:1px solid var(--ln2);border-radius:var(--r);overflow:hidden}
+.term{background:linear-gradient(180deg,#0e111a,#0a0c12);box-shadow:0 30px 70px -30px rgba(0,0,0,.9)}
+.tb{display:flex;align-items:center;gap:7px;padding:12px 14px}
+.tb{border-bottom:1px solid var(--ln);background:rgba(255,255,255,.02)}
+.tb i{width:9px;height:9px;border-radius:50%;display:block}
+.tb i:nth-child(1){background:#ff5f57}
+.tb i:nth-child(2){background:#febc2e}
+.tb i:nth-child(3){background:#28c840}
+.tb b{margin-left:8px;font-family:var(--mo);font-size:11.5px;color:var(--dm);font-weight:500}
+.tbody{padding:18px 20px 20px;font-family:var(--mo);font-size:13px;line-height:2.05}
+.tbody div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c1{color:#7de3ff}
+.c2{color:var(--dm)}
+.c3{color:var(--ok)}
+.c4{color:var(--gd)}
+.c5{color:var(--pk)}
+.c6{color:var(--ac2)}
+.tf{border-top:1px solid var(--ln);padding:13px 20px;display:flex;gap:9px;flex-wrap:wrap}
+.chip{font-family:var(--mo);font-size:11.5px;color:var(--mt);border:1px solid var(--ln2)}
+.chip{border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.02)}
+section.pad{padding:84px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mo)}
+.eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ac)}
+.eyebrow{margin-bottom:14px}
+.eyebrow::before{content:"";width:26px;height:1px}
+.eyebrow::before{background:linear-gradient(90deg,var(--ac),transparent)}
+.sh{font-size:clamp(1.6rem,2.7vw,2.3rem);font-weight:800;letter-spacing:-.03em}
+.ss{margin-top:14px;color:var(--mt);max-width:64ch}
+.shd{margin-bottom:40px;max-width:70ch}
+.sgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.svc{grid-column:span 2;position:relative;border:1px solid var(--ln);border-radius:var(--r)}
+.svc{background:linear-gradient(180deg,#0e1018,#0a0c12);padding:24px}
+.svc{transition:transform .28s,border-color .28s,box-shadow .28s}
+.svc::before{content:"";position:absolute;left:0;right:0;top:0;height:2px}
+.svc::before{background:var(--c,var(--ac));opacity:.5;transition:opacity .28s}
+.svc:hover{transform:translateY(-6px);border-color:var(--ln2)}
+.svc:hover{box-shadow:0 26px 60px -34px rgba(0,0,0,.95)}
+.svc:hover::before{opacity:1}
+.svc.wide{grid-column:span 3}
+.st{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.st{margin-bottom:16px}
+.si{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.si{border:1px solid var(--ln2);background:rgba(255,255,255,.03);color:var(--c,var(--ac))}
+.si svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6}
+.si svg{stroke-linecap:round;stroke-linejoin:round}
+.num{font-family:var(--mo);font-size:12px;color:var(--dm);letter-spacing:.14em}
+.svc h3{font-size:19.5px;letter-spacing:-.01em}
+.svc h3 span{color:var(--dm);font-weight:400;font-size:15px}
+.en{font-family:var(--mo);font-size:10.5px;color:var(--dm);letter-spacing:.12em}
+.en{text-transform:uppercase;margin:5px 0 12px}
+.svc p{color:var(--mt);font-size:14.3px;line-height:1.85}
+.svc p b{color:#cfdcee;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tag{font-family:var(--mo);font-size:11px;color:#a9b6cc;border:1px solid var(--ln)}
+.tag{border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.02)}
+.note{margin-top:18px;font-size:13px;color:#8b97ad;line-height:1.85}
+.note{padding:14px 16px;border:1px dashed var(--ln2);border-radius:12px}
+.note b{color:var(--mt);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ln)}
+.stats{border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;margin-top:54px}
+.stat{background:#0a0c12;padding:26px 22px}
+.stat b{display:block;font-family:var(--mo);font-size:clamp(1.4rem,2.5vw,1.9rem)}
+.stat b{letter-spacing:-.03em;line-height:1.25;background:linear-gradient(120deg,#a8f6ff,#9f8cff)}
+.stat b{-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:12.5px;color:var(--dm)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plan{position:relative;display:flex;flex-direction:column;padding:28px 26px}
+.plan{border:1px solid var(--ln);border-radius:var(--r);background:#0b0e15}
+.plan{transition:border-color .28s,transform .28s}
+.plan:hover{border-color:var(--ln2);transform:translateY(-4px)}
+.plan.hot{border-color:rgba(62,224,255,.42);background:linear-gradient(180deg,#0c1620,#0a0f17)}
+.plan.hot{box-shadow:0 24px 60px -34px rgba(62,224,255,.4)}
+.plan h3{font-size:17px}
+.pen{font-family:var(--mo);font-size:10.5px;letter-spacing:.14em;color:var(--dm)}
+.pen{text-transform:uppercase;margin-top:3px}
+.hb{position:absolute;top:-11px;right:20px;font-size:11px;font-family:var(--mo)}
+.hb{letter-spacing:.08em;padding:3px 10px;border-radius:999px;font-weight:700}
+.hb{background:linear-gradient(120deg,#7df0ff,#a99bff);color:#05121a}
+.price{margin:18px 0 4px;font-family:var(--mo);font-size:12px;color:var(--ac)}
+.price big{display:block;font-family:var(--sa);font-size:25px;font-weight:800}
+.price big{color:var(--tx);letter-spacing:-.03em;margin-top:2px}
+.plan li{display:flex;gap:9px;align-items:flex-start;line-height:1.6}
+.plan li{margin-bottom:9px;font-size:14px;color:var(--mt)}
+.plan li::before{content:"\2713";color:var(--ok);font-size:12px;font-weight:700;margin-top:3px}
+.plist{margin:16px 0 22px}
+.plan .btn{margin-top:auto}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ln)}
+.step{padding:26px 22px 0 0;border-right:1px solid var(--ln)}
+.step:last-child{border-right:0}
+.sn{display:block;font-family:var(--mo);font-size:11.5px;color:var(--ac)}
+.sn{letter-spacing:.16em;margin-bottom:12px}
+.step h4{font-size:16.5px;margin-bottom:8px}
+.step p{font-size:13.8px;color:var(--mt);line-height:1.8}
+.faq{max-width:880px;margin-inline:auto;border-top:1px solid var(--ln)}
+details{border-bottom:1px solid var(--ln)}
+summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;position:relative}
+summary{font-weight:600;font-size:16px;transition:color .2s}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--ac)}
+summary::after{content:"+";position:absolute;right:8px;top:50%}
+summary::after{transform:translateY(-50%);font-family:var(--mo);font-size:19px;color:var(--dm)}
+details[open] summary{color:#cfe9f7}
+details[open] summary::after{content:"-";color:var(--ac)}
+details p{padding:0 32px 22px 0;color:var(--mt);font-size:14.6px;line-height:1.9}
+details p b{color:#cfdcee;font-weight:600}
+.contact{display:grid;grid-template-columns:1fr 1.02fr;gap:34px;align-items:start}
+.crows{display:grid;gap:12px;margin-top:28px}
+.crow{display:flex;align-items:center;gap:14px;border:1px solid var(--ln)}
+.crow{border-radius:14px;padding:14px 16px;background:#0b0d13;transition:border-color .22s}
+.crow:hover{border-color:var(--ln2)}
+.ci{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto}
+.ci{border:1px solid var(--ln2);background:rgba(62,224,255,.06);color:var(--ac)}
+.ci svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
+.crow em{display:block;font-style:normal;font-family:var(--mo);font-size:10.5px}
+.crow em{letter-spacing:.13em;color:var(--dm);text-transform:uppercase}
+.crow b{display:block;font-weight:600;font-size:14.6px}
+.form{border:1px solid var(--ln2);border-radius:var(--r);padding:26px}
+.form{background:linear-gradient(180deg,#0d1017,#090b10)}
+.form h3{font-size:17px}
+.fh{font-size:13px;color:var(--dm);margin:5px 0 20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-family:var(--mo);font-size:11px;letter-spacing:.1em}
+.field label{color:var(--mt);text-transform:uppercase;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;background:#080a0e;color:var(--tx)}
+.field input,.field select,.field textarea{border:1px solid var(--ln2);border-radius:10px}
+.field input,.field select,.field textarea{font-family:inherit;font-size:14.5px;padding:11px 13px}
+.field textarea{resize:vertical;min-height:96px;line-height:1.7}
+.field input::placeholder,.field textarea::placeholder{color:#4a5368}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(62,224,255,.6)}
+.field input:focus,.field select:focus,.field textarea:focus{box-shadow:0 0 0 3px rgba(62,224,255,.14)}
+.fnote{font-size:11.5px;color:var(--dm);margin-top:12px;text-align:center;line-height:1.7}
+#fmsg{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.8;white-space:pre-wrap}
+#fmsg{display:none;border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.09);color:#9ff0cf}
+#fmsg.show{display:block}
+footer{border-top:1px solid var(--ln);padding:44px 0 34px;margin-top:40px;background:rgba(0,0,0,.25)}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:30px}
+footer h5{font-family:var(--mo);font-size:11px;letter-spacing:.16em;color:var(--dm)}
+footer h5{text-transform:uppercase;margin:0 0 12px;font-weight:600}
+footer a{display:block;color:var(--mt);font-size:14px;padding:4px 0;transition:color .2s}
+footer a:hover{color:var(--ac)}
+.fd{font-size:12px;color:#5a637a;line-height:1.85;margin-top:18px;max-width:62ch}
+.fb{margin-top:26px;padding-top:18px;border-top:1px solid var(--ln);display:flex}
+.fb{justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--dm)}
+.fb{font-family:var(--mo)}
+.rv{opacity:0;transform:translateY(18px)}
+.rv{transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(max-width:980px){
+.hero{padding-top:116px}
+.hg{grid-template-columns:1fr;gap:38px}
+.sgrid{grid-template-columns:repeat(2,1fr)}
+.svc,.svc.wide{grid-column:span 1}
+.plans{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr 1fr}
+.step{padding:22px 18px 22px 0}
+.step:nth-child(2n){border-right:0}
+.contact{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+.nl{position:fixed;top:70px;left:0;right:0;flex-direction:column;gap:0;margin:0}
+.nl{font-size:16px;color:var(--tx);background:rgba(8,10,15,.97);z-index:59}
+.nl{border-bottom:1px solid var(--ln);padding:8px 0;transform:translateY(-140%)}
+.nl{transition:transform .3s}
+.nl a{padding:14px 24px}
+body.open .nl{transform:translateY(0)}
+.bur{display:block}
+.ncta{display:none}
+}
+@media(max-width:640px){
+.sgrid{grid-template-columns:1fr}
+.stats{grid-template-columns:repeat(2,1fr)}
+.steps{grid-template-columns:1fr}
+.step,.step+.step{border-right:0;border-top:1px solid var(--ln);padding:18px 0}
+.step:first-child{border-top:0}
+.fg{grid-template-columns:1fr}
+section.pad{padding:62px 0}
+.hero{padding:104px 0 54px}
+}
+@media(prefers-reduced-motion:reduce){
+.rv{opacity:1;transform:none;transition:none}
+html{scroll-behavior:auto}
+}
+
+/* PRICE TABLE */
+.ptable{border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;background:#0b0e15}
+.prow{display:grid;grid-template-columns:2.2fr 1fr 1.5fr;gap:16px;padding:15px 20px;
+border-bottom:1px solid var(--ln);align-items:center}
+.prow:last-child{border-bottom:0}
+.prow.head{background:rgba(255,255,255,.03);font-family:var(--mo);font-size:11px;color:var(--dm)}
+.prow b{font-weight:600;font-size:14.6px}
+.prow small{display:block;color:var(--dim);font-size:12px;margin-top:2px;font-weight:400}
+.pv{font-family:var(--mo);font-size:15px;color:#bff6ff;white-space:nowrap}
+.pn{font-size:13px;color:var(--dim)}
+/* CASES */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.case{border:1px solid var(--ln);border-radius:var(--r);padding:24px;background:#0b0e15}
+.case .k{font-family:var(--mo);font-size:10.5px;color:var(--ac);letter-spacing:.06em}
+.case h4{font-size:16.5px;margin:8px 0 10px}
+.case p{font-size:14px;color:var(--mt);line-height:1.8}
+.case ul{margin-top:14px;display:grid;gap:7px;font-size:13px;color:#93a0b6}
+.case li{display:flex;gap:8px}
+.case li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--ac);
+margin-top:8px;flex:0 0 auto}
+@media(max-width:900px){
+.cases{grid-template-columns:1fr}
+.prow{grid-template-columns:1fr;gap:4px}
+.prow.head{display:none}
+}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap ni">
+    <a class="brand" href="#top">
+      <span class="mk">資</span>
+      <span>電腦資訊社<small>COMPUTER INFO CLUB</small></span>
+    </a>
+    <nav class="nl" id="nl">
+      <a href="#services">服務項目</a>
+      <a href="#plans">方案報價</a>
+      <a href="#price">價目表</a>
+      <a href="#process">流程</a>
+      <a href="#faq">常見問題</a>
+      <a href="#contact">聯絡</a>
+    </nav>
+    <a class="btn bp ncta" href="#contact">詢價 / 預約</a>
+    <button class="bur" id="bur" aria-label="選單" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!--
+  ============================================================
+  範例資料（上線前請全部替換，搜尋「範例」即可找到相關段落）
+  1. 聯絡：LINE @cclub.tw / service@cclub.example / 0900-000-000
+     （也要改 <script> 裡的 LINE_ID 與 MAIL 兩個常數）
+  2. 量能數字：4,800+ 完修、120+ 場次、30 分回覆、30 天保固
+  3. 案例：#cases 三段施工紀錄（店名、地區、時間數字）
+  4. 價目：#price 十一列價格，改成你的實際定價
+  5. 服務範圍與付款：台北市・新北市・桃園・基隆
+  ============================================================
+-->
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hg">
+    <div>
+      <span class="badge"><span class="dot"></span>雙北到場・其他地區遠端・每日 10:00–23:00</span>
+      <h1>網咖無碟、電腦維修、<br>工作室網路，<span class="gr">一次弄到穩</span>。</h1>
+      <p class="lead">從單機重灌、顯卡與主機板檢修，到整場網咖 <b>無碟系統</b>、<b>RouterOS</b> 內網架構，還有台灣<b>遊戲節點</b>與社群<b>帳號養號</b>。到場與遠端都能處理，先講清楚怎麼做、多少錢，<b>完修再收費</b>。</p>
+      <div class="acts">
+        <a class="btn bp" href="#contact">立即詢價 →</a>
+        <a class="btn bg" href="#services">看五項服務</a>
+      </div>
+      <div class="hmeta">
+        <span><i>●</i>當日檢測回報</span>
+        <span><i>●</i>完修保固 30 天</span>
+        <span><i>●</i>可開報價單／收據</span>
+      </div>
+    </div>
+    <aside class="term" aria-hidden="true">
+      <div class="tb"><i></i><i></i><i></i><b>club@status ~ %</b></div>
+      <div class="tbody">
+        <div><span class="c1">$</span> ./status --all</div>
+        <div><span class="c6">&gt;</span> <span class="c2">網咖無碟伺服器</span> …… <span class="c3">RUNNING</span></div>
+        <div><span class="c6">&gt;</span> <span class="c2">工作站・顯卡檢修</span> …… <span class="c3">READY</span></div>
+        <div><span class="c6">&gt;</span> <span class="c2">RouterOS 網路架構</span> …… <span class="c3">READY</span></div>
+        <div><span class="c6">&gt;</span> <span class="c2">台灣 SOCKS5 節點</span> …… <span class="c3">ONLINE</span></div>
+        <div><span class="c6">&gt;</span> <span class="c2">臉書養號帳號</span> …… <span class="c4">≥ 30 天</span></div>
+        <div>&nbsp;</div>
+        <div><span class="c1">$</span> today --slots</div>
+        <div><span class="c5">今日可接單</span> <span class="c3">3</span> <span class="c2">件　平均回覆 &lt; 30 分</span></div>
+      </div>
+      <div class="tf"><span class="chip">到場</span><span class="chip">遠端</span><span class="chip">夜間維護</span><span class="chip">長期月約</span></div>
+    </aside>
+  </div>
+</section>
+<section class="pad" id="services">
+  <div class="wrap">
+    <div class="shd rv">
+      <span class="eyebrow">Services / 服務項目</span>
+      <h2 class="sh">五件事，做到「問得出原因」那種程度</h2>
+      <p class="ss">每一項都寫清楚處理範圍與交付內容。看完再問，會比在電話裡猜快很多。</p>
+    </div>
+    <div class="sgrid">
+      <article class="svc wide rv" style="--c:#3ee0ff">
+        <div class="st">
+          <div class="si"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h4M11 16.5h4"/></svg></div>
+          <span class="num">01</span>
+        </div>
+        <h3>網咖系統維護 <span>（無碟系統）</span></h3>
+        <div class="en">Diskless / Net Cafe</div>
+        <p>無碟開機伺服器建置與調校、母盤製作與增量更新、開機映像管理、遊戲與計費軟體派送、還原異常與斷線排除。整場停機就是燒錢，所以我們以<b>不影響營業</b>為前提安排維護時段。</p>
+        <div class="tags">
+          <span class="tag">無碟伺服器</span><span class="tag">母盤 / 映像</span><span class="tag">還原卡</span><span class="tag">計費機介接</span><span class="tag">夜間維護</span><span class="tag">整場點交</span>
+        </div>
+      </article>
+      <article class="svc wide rv" style="--c:#8f6bff;--d:.06s">
+        <div class="st">
+          <div class="si"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M8 20h8M12 15v5"/><path d="M9 9h.01M12 9h.01M15 9h.01"/></svg></div>
+          <span class="num">02</span>
+        </div>
+        <h3>電腦維修 <span>（系統安裝／顯卡／主機板）</span></h3>
+        <div class="en">Repair / OS Install</div>
+        <p>系統重灌與資料保留、開機異常與藍屏診斷、顯卡與主機板供電時序檢修、散熱整理與效能調校。零件可自備，或由我們代尋報價給你決定；<b>不修不收工資</b>，只收檢測費。</p>
+        <div class="tags">
+          <span class="tag">系統安裝</span><span class="tag">資料保留轉移</span><span class="tag">顯卡檢修</span><span class="tag">主機板供電</span><span class="tag">散熱保養</span><span class="tag">到府收送</span>
+        </div>
+      </article>
+      <article class="svc rv" style="--c:#34d399;--d:.12s">
+        <div class="st">
+          <div class="si"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M8.4 6h7.2M7.2 8.1l3.6 7.9M16.8 8.1l-3.6 7.9"/></svg></div>
+          <span class="num">03</span>
+        </div>
+        <h3>工作室網路架構</h3>
+        <div class="en">MikroTik RouterOS</div>
+        <p>多線路負載平衡與自動切換、VLAN 分區、防火牆與頻寬限速、NAT／Port Forward、站對站 VPN、異地備援，以及人數變多之後的擴充建議。</p>
+        <div class="tags">
+          <span class="tag">RouterOS</span><span class="tag">多線路 LB</span><span class="tag">VLAN 隔離</span><span class="tag">防火牆</span><span class="tag">VPN</span>
+        </div>
+      </article>
+      <article class="svc rv" style="--c:#f5c451;--d:.18s">
+        <div class="st">
+          <div class="si"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.7 2.6 14.3 0 17"/><path d="M12 3.5c-2.6 2.7-2.6 14.3 0 17"/></svg></div>
+          <span class="num">04</span>
+        </div>
+        <h3>台灣遊戲節點 SK5</h3>
+        <div class="en">Taiwan SOCKS5 Node</div>
+        <p>以台灣本地線路為主的 SOCKS5 節點，帳號密碼驗證、流量額度可選，附實測延遲與線路資訊，適合遊戲與工作室多開的低延遲連線需求。</p>
+        <div class="tags">
+          <span class="tag">台灣線路</span><span class="tag">SOCKS5 帳密</span><span class="tag">延遲實測</span><span class="tag">多開環境</span><span class="tag">可試用</span>
+        </div>
+      </article>
+      <article class="svc rv" style="--c:#f472b6;--d:.24s">
+        <div class="st">
+          <div class="si"><svg viewBox="0 0 24 24"><path d="M14 3.5v5.2h-4V3.5"/><path d="M14 8.7l-1.4 4.5h-3.2L8 8.7"/><path d="M9.4 13.2L4.6 19h14.8l-4.8-5.8"/><path d="M7.5 20.5h9"/></svg></div>
+          <span class="num">05</span>
+        </div>
+        <h3>臉書衝粉・帳號</h3>
+        <div class="en">Facebook Growth / Accounts</div>
+        <p>粉絲與互動量依需求安排、速度可選；另有<b>已養號滿 1 個月以上</b>的帳號整批交付，含頭像與基本貼文，交付前先確認登入狀態。</p>
+        <div class="tags">
+          <span class="tag">衝粉 / 互動</span><span class="tag">養號 ≥ 30 天</span><span class="tag">整批交付</span><span class="tag">狀態確認</span>
+        </div>
+      </article>
+    </div>
+
+    <p class="note rv">社群帳號與粉絲相關服務可能受平台條款限制，帳號狀況與市場行情變動快；下單前我們會先說明目前可行範圍與風險，<b>不代為操作任何規避平台審查的行為，也不保證帳號後續使用結果。</b></p>
+
+    <div class="stats rv">
+      <div class="stat"><b data-count="4800" data-suffix="+">0</b><span>累積完修機器（台）</span></div>
+      <div class="stat"><b data-count="120" data-suffix="+">0</b><span>網咖・工作室場次</span></div>
+      <div class="stat"><b data-count="30" data-suffix=" 分">0</b><span>平均詢價回覆</span></div>
+      <div class="stat"><b data-count="30" data-suffix=" 天">0</b><span>完修保固</span></div>
+    </div>
+  </div>
+</section>
+<section class="pad" id="plans">
+  <div class="wrap">
+    <div class="shd rv">
+      <span class="eyebrow">Plans / 方案報價</span>
+      <h2 class="sh">三種常見起手式，價格依現場狀況報</h2>
+      <p class="ss">不做「一律五百」那種話術。先確認機器數量、線路與軟體授權狀況，再給一份寫得清楚的報價單。</p>
+    </div>
+    <div class="plans">
+      <article class="plan rv">
+        <h3>單機檢修</h3>
+        <div class="pen">Single Machine</div>
+        <div class="price">報價方式<big>洽詢報價</big></div>
+        <ul class="plist">
+          <li>系統重灌／安裝與資料保留</li>
+          <li>開機異常、藍屏、當機診斷</li>
+          <li>顯卡・主機板・電源檢測</li>
+          <li>散熱清潔與效能調校</li>
+          <li>檢測結果當日回報</li>
+          <li>完修保固 30 天</li>
+        </ul>
+        <a class="btn bg" href="#contact">問這一項</a>
+      </article>
+
+      <article class="plan hot rv" style="--d:.06s">
+        <span class="hb">最常詢問</span>
+        <h3>工作室網路架構</h3>
+        <div class="pen">Studio Network / ROS</div>
+        <div class="price">報價方式<big>場勘後報價</big></div>
+        <ul class="plist">
+          <li>RouterOS 路由器設定與調校</li>
+          <li>多線路負載平衡、自動切換</li>
+          <li>VLAN 分區與防火牆規則</li>
+          <li>限速、Port Forward、VPN</li>
+          <li>設定備份與還原文件交付</li>
+          <li>驗收後 30 天遠端支援</li>
+        </ul>
+        <a class="btn bp" href="#contact">預約場勘</a>
+      </article>
+
+      <article class="plan rv" style="--d:.12s">
+        <h3>網咖整場維護</h3>
+        <div class="pen">Net Cafe / Monthly</div>
+        <div class="price">報價方式<big>月約洽詢</big></div>
+        <ul class="plist">
+          <li>無碟系統建置與母盤管理</li>
+          <li>定期巡檢與映像更新</li>
+          <li>緊急叫修優先處理</li>
+          <li>夜間／離峰時段維護</li>
+          <li>機台故障替換與備品建議</li>
+          <li>每月狀況報告</li>
+        </ul>
+        <a class="btn bg" href="#contact">談月約</a>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="pad" id="cases">
+  <div class="wrap">
+    <div class="shd rv">
+      <span class="eyebrow">Cases / 施工紀錄</span>
+      <h2 class="sh">最近三件：把「不穩」弄成「不用管」</h2>
+      <p class="ss">以下為範例內容，數字與店名為示範用；正式上線請替換成你自己的施工紀錄。</p>
+    </div>
+    <div class="cases rv">
+      <article class="case">
+        <div class="k">NET CAFE / 新北三重</div>
+        <h4>18 台改無碟，開機 22 秒</h4>
+        <p>店家原本每台各自安裝，遊戲更新要逐台跑，客人常抱怨開機慢、當機就得重來。</p>
+        <ul>
+          <li>建置無碟伺服器與母盤</li>
+          <li>遊戲與計費軟體統一派送</li>
+          <li>開機流程從約 38 秒降到 22 秒</li>
+        </ul>
+      </article>
+      <article class="case">
+        <div class="k">STUDIO / 台北內湖</div>
+        <h4>四條線合併，斷線自動切換</h4>
+        <p>兩條光纖加兩條備援線路各自為政，一斷線整排機器就掉，重開路由器才回來。</p>
+        <ul>
+          <li>RouterOS 多線路負載平衡</li>
+          <li>VLAN 把工作區與訪客分開</li>
+          <li>線路異常 5 秒內自動切換</li>
+        </ul>
+      </article>
+      <article class="case">
+        <div class="k">REPAIR / 桃園中壢</div>
+        <h4>12 台工作站降頻，換散熱後回穩</h4>
+        <p>跑圖到一半掉幀、風扇狂轉，實際是散熱膏乾掉加機殼積塵，顯卡一直降頻保護。</p>
+        <ul>
+          <li>清潔、換散熱膏與風扇曲線</li>
+          <li>電源與供電接頭重新檢點</li>
+          <li>連續滿載測試兩小時不過溫</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="price">
+  <div class="wrap">
+    <div class="shd rv">
+      <span class="eyebrow">Price / 價目參考</span>
+      <h2 class="sh">常見項目先給個數字，特殊狀況再另外報</h2>
+      <p class="ss">價目為範例區間，實際依機器狀況、到場距離與零件報價調整；報價單上會逐項寫清楚。</p>
+    </div>
+    <div class="ptable rv">
+      <div class="prow head"><span>項目</span><span>價格</span><span>備註</span></div>
+      <div class="prow"><b>檢測費<small>到場或收件檢測，含初步報價</small></b><span class="pv">NT$ 300</span><span class="pn">確定施工可折抵</span></div>
+      <div class="prow"><b>Windows 系統安裝<small>含驅動、更新與基本優化</small></b><span class="pv">NT$ 800 起</span><span class="pn">資料保留另計</span></div>
+      <div class="prow"><b>系統安裝 + 資料備份轉移<small>舊機資料整理到新系統</small></b><span class="pv">NT$ 1,200 起</span><span class="pn">依容量與壞軌狀況</span></div>
+      <div class="prow"><b>顯卡檢修<small>散熱、風扇、供電與時序檢點</small></b><span class="pv">NT$ 600 起</span><span class="pn">零件另計，先報價</span></div>
+      <div class="prow"><b>主機板檢修<small>不開機、反覆重開、供電異常</small></b><span class="pv">NT$ 800 起</span><span class="pn">需留機 1–3 天</span></div>
+      <div class="prow"><b>網咖無碟系統建置<small>20 台以內，含伺服器與母盤</small></b><span class="pv">NT$ 12,000 起</span><span class="pn">現場場勘後定案</span></div>
+      <div class="prow"><b>網咖月約維護<small>定期巡檢、映像更新、優先叫修</small></b><span class="pv">NT$ 6,000 / 月</span><span class="pn">20 台以內</span></div>
+      <div class="prow"><b>工作室網路架構（ROS）<small>多線路、VLAN、防火牆、VPN</small></b><span class="pv">NT$ 3,500 起</span><span class="pn">設備代購另計</span></div>
+      <div class="prow"><b>台灣 SOCKS5 節點<small>帳密驗證、流量額度可選</small></b><span class="pv">NT$ 500 / 月起</span><span class="pn">可先試用</span></div>
+      <div class="prow"><b>臉書養號帳號<small>開通滿 30 天以上，含頭像與貼文</small></b><span class="pv">NT$ 250 / 個起</span><span class="pn">10 個以上另議</span></div>
+      <div class="prow"><b>臉書粉絲<small>每 1,000 讚，速度可選</small></b><span class="pv">NT$ 1,500 起</span><span class="pn">依平台現況調整</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="process">
+  <div class="wrap">
+    <div class="shd rv">
+      <span class="eyebrow">Process / 合作流程</span>
+      <h2 class="sh">四步走完，不會「做到一半才加價」</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv">
+        <span class="sn">STEP 01</span>
+        <h4>需求確認</h4>
+        <p>用 LINE 說清楚用途、機器數量與目前症狀。我們先給方向與可能踩到的坑，不急著報價。</p>
+      </div>
+      <div class="step rv" style="--d:.06s">
+        <span class="sn">STEP 02</span>
+        <h4>檢測／場勘</h4>
+        <p>到場或遠端看環境，確認硬體、線路與軟體授權狀況，之後給一份逐項報價單。</p>
+      </div>
+      <div class="step rv" style="--d:.12s">
+        <span class="sn">STEP 03</span>
+        <h4>施工與交付</h4>
+        <p>依報價施工，現場或遠端一起驗收；設定檔、備份與帳號密碼整理好一併交付。</p>
+      </div>
+      <div class="step rv" style="--d:.18s">
+        <span class="sn">STEP 04</span>
+        <h4>售後與顧問</h4>
+        <p>保固期內異常直接處理；之後要擴充、換線、加機器，先問我們再買通常比較省。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pad" id="faq">
+  <div class="wrap">
+    <div class="shd rv" style="text-align:center;margin-inline:auto">
+      <span class="eyebrow">FAQ / 常見問題</span>
+      <h2 class="sh">會被問到的，先寫在這裡</h2>
+    </div>
+    <div class="faq rv">
+      <details open>
+        <summary>網咖的「無碟系統」是什麼？你們提供遊戲嗎？</summary>
+        <p>無碟（無硬碟）開機是把系統與遊戲映像放在一台映像伺服器上，工作站透過網卡開機載入。好處是統一更新、客人亂改也不怕、機器壞了換一台就能上線；維護重點在映像伺服器、內網頻寬與開機流程的穩定度。我們負責建置、調校與維護，<b>不提供遊戲或作業系統授權</b>，授權部分需由店家自行取得。</p>
+      </details>
+      <details>
+        <summary>服務範圍到哪裡？車馬費怎麼算？</summary>
+        <p>雙北地區可到場，桃園與基隆可約時間，其他地區以遠端為主；必要時另行報價並事先告知車馬費。系統設定、路由器調校、節點測試這類工作大多能遠端完成，就不用等排車。</p>
+      </details>
+      <details>
+        <summary>電腦維修要多久？會不會先修再喊價？</summary>
+        <p>一般檢測 1–2 個工作天內回報結果與報價，需要叫料則依零件到貨時間。報價後你不同意，我們不施工，只收檢測費；確定施工才收維修費，並附報價單或收據。</p>
+      </details>
+      <details>
+        <summary>SOCKS5 節點怎麼用？可以先測再買嗎？</summary>
+        <p>交付時會給 IP、連接埠、帳號密碼與驗證方式，可直接填進支援 SOCKS5 的程式或指紋瀏覽器。可先申請短天數試用，實測延遲與穩定度再決定長期；線路為台灣本地，實際表現仍與你的網路環境與目標服務有關。</p>
+      </details>
+      <details>
+        <summary>臉書衝粉與帳號買賣有風險嗎？</summary>
+        <p>有。平台條款一般不允許帳號買賣與人為衝量，帳號可能被限制、要求驗證甚至停用。我們只在範圍內接單：說明帳號目前狀態（開通天數、有無頭像與貼文、可否改綁），<b>不保證後續使用結果，也不代為操作任何規避平台審查的行為</b>。要不要用、怎麼用，請自行評估並遵守所在地法令。</p>
+      </details>
+      <details>
+        <summary>可以開報價單或統編嗎？長期合作怎麼算？</summary>
+        <p>可以開報價單與收據，需要統編請先告知。長期維護、網咖月約與工作室顧問可談月結或季結，並保留固定的叫修時段。</p>
+      </details>
+      <details>
+        <summary>付款方式是什麼？可以開發票嗎？</summary>
+        <p>檢修類現場收現金或轉帳，驗收完成後付款；網咖月約與長期顧問可談月結或季結。需要報價單、收據或統編請在施工前告知，明細會列在報價單上。</p>
+      </details>
+      <details>
+        <summary>維修時我的資料會被看到嗎？</summary>
+        <p>需要保留資料時只在你同意的範圍內處理：安裝前先確認要備份的資料夾，做完把備份交回。檢測不瀏覽與維修無關的檔案，交付後不保留你的系統映像與個人資料。</p>
+      </details>
+    </div>
+  </div>
+</section>
+<section class="pad" id="contact">
+  <div class="wrap contact">
+    <div class="rv">
+      <span class="eyebrow">Contact / 聯絡</span>
+      <h2 class="sh">先講你要解決什麼，<br>我們再談多少錢。</h2>
+      <p class="ss">訊息寫四項就夠：<b>機器數量／用途／目前症狀／所在區域</b>。有這四項，通常一則訊息就能報價，不用來回問。</p>
+      <div class="crows">
+        <div class="crow">
+          <span class="ci"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>
+          <div><em>LINE（最快）</em><b>@cclub.tw</b></div>
+        </div>
+        <div class="crow">
+          <span class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 5.5 8-5.5"/></svg></span>
+          <div><em>Email</em><b>service@cclub.example</b></div>
+        </div>
+        <div class="crow">
+          <span class="ci"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
+          <div><em>電話／到場預約</em><b>0900-000-000</b></div>
+        </div>
+        <div class="crow">
+          <span class="ci"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 1.9"/></svg></span>
+          <div><em>服務時間</em><b>每日 10:00–23:00　夜間維護可預約</b></div>
+        <div class="crow">
+          <span class="ci"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <div><em>到場範圍</em><b>台北市・新北市・桃園・基隆（其他地區遠端為主）</b></div>
+        </div>
+        <div class="crow">
+          <span class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 14h4"/></svg></span>
+          <div><em>付款方式</em><b>現金／轉帳，月約可月結，維修驗收後付款</b></div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="form rv" id="quoteForm" style="--d:.08s">
+      <h3>填一下，我幫你排初估</h3>
+      <p class="fh">送出後把內容整理好並複製到剪貼簿，貼到 LINE 就能直接聊。</p>
+      <div class="field">
+        <label for="f-name">稱呼</label>
+        <input id="f-name" name="name" placeholder="怎麼稱呼你？" required>
+      </div>
+      <div class="field">
+        <label for="f-contact">聯絡方式（LINE / 手機）</label>
+        <input id="f-contact" name="contact" placeholder="LINE ID 或 09xx-xxx-xxx" required>
+      </div>
+      <div class="field">
+        <label for="f-type">需求類型</label>
+        <select id="f-type" name="type">
+          <option>網咖無碟系統維護</option>
+          <option>電腦維修／系統安裝</option>
+          <option>工作室網路架構（RouterOS）</option>
+          <option>台灣遊戲節點 SK5</option>
+          <option>臉書衝粉／帳號</option>
+          <option>其他／不確定</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-msg">狀況描述</label>
+        <textarea id="f-msg" name="msg" placeholder="例：網咖 20 台要換無碟、目前開機很慢；或工作室 3 條線想合併"></textarea>
+      </div>
+      <button class="btn bp" type="submit" style="width:100%">整理諮詢內容並複製</button>
+      <div class="fnote">內容只在你的瀏覽器處理，不會上傳到任何伺服器。</div>
+      <div id="fmsg"></div>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="brand" href="#top">
+          <span class="mk">資</span>
+          <span>電腦資訊社<small>COMPUTER INFO CLUB</small></span>
+        </a>
+        <p class="fd">網咖無碟系統維護、電腦維修與系統安裝、MikroTik RouterOS 工作室網路架構、台灣 SOCKS5 遊戲節點、社群帳號養號與粉絲服務。以雙北到場為主，可遠端處理的項目全省皆可。</p>
+      </div>
+      <div>
+        <h5>服務</h5>
+        <a href="#services">網咖無碟系統</a>
+        <a href="#services">電腦維修／系統安裝</a>
+        <a href="#services">RouterOS 網路架構</a>
+        <a href="#services">台灣 SK5 節點</a>
+        <a href="#services">臉書衝粉／帳號</a>
+      </div>
+      <div>
+        <h5>資訊</h5>
+        <a href="#plans">方案與報價</a>
+        <a href="#process">合作流程</a>
+        <a href="#faq">常見問題</a>
+        <a href="#contact">聯絡我們</a>
+      </div>
+    </div>
+    <div class="fb">
+      <span>© <span id="yr">2026</span> 電腦資訊社 · 保留接單與報價權利</span>
+      <span>帳號與粉絲服務不保證平台後續使用結果</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var nav = document.getElementById('nav');
+  var bur = document.getElementById('bur');
+  var nl = document.getElementById('nl');
+
+  function onScroll(){
+    if (window.scrollY > 12) { nav.classList.add('on'); }
+    else { nav.classList.remove('on'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  function closeMenu(){
+    document.body.classList.remove('open');
+    bur.setAttribute('aria-expanded', 'false');
+  }
+  bur.addEventListener('click', function(){
+    var open = document.body.classList.toggle('open');
+    bur.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nl.addEventListener('click', function(e){
+    if (e.target.tagName === 'A') { closeMenu(); }
+  });
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rvs = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    rvs.forEach(function(el){ io.observe(el); });
+  } else {
+    rvs.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var nums = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+  function run(el){
+    var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    var suffix = el.getAttribute('data-suffix') || '';
+    var t0 = null;
+    function tick(t){
+      if (!t0) { t0 = t; }
+      var p = Math.min((t - t0) / 1100, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased).toLocaleString('en-US') + suffix;
+      if (p < 1) { requestAnimationFrame(tick); }
+    }
+    requestAnimationFrame(tick);
+  }
+  if ('IntersectionObserver' in window && !reduce) {
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if (en.isIntersecting) { run(en.target); io2.unobserve(en.target); }
+      });
+    }, {threshold:0.5});
+    nums.forEach(function(el){ io2.observe(el); });
+  } else {
+    nums.forEach(run);
+  }
+
+  var form = document.getElementById('quoteForm');
+  var msg = document.getElementById('fmsg');
+  var LINE_ID = '@cclub.tw';
+  var MAIL = 'service@cclub.example';
+
+  function show(t){ msg.textContent = t; msg.classList.add('show'); }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('f-name').value.trim();
+    var contact = document.getElementById('f-contact').value.trim();
+    var type = document.getElementById('f-type').value;
+    var body = document.getElementById('f-msg').value.trim();
+    if (!name || !contact) {
+      show('請先填「稱呼」與「聯絡方式」，這樣我才知道要回覆誰。');
+      return;
+    }
+    var text = '【電腦資訊社 詢價】\n稱呼：' + name + '\n聯絡：' + contact
+      + '\n需求：' + type + '\n狀況：' + (body || '想先聊一下') + '\n（來自網站詢價表單）';
+
+    function ok(){
+      show('已複製諮詢內容。貼到 LINE ' + LINE_ID + ' 或寄到 ' + MAIL + '，我們會在 30 分鐘內回覆。');
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var done = false;
+      try { done = document.execCommand('copy'); } catch (err) { done = false; }
+      document.body.removeChild(ta);
+      if (done) { ok(); } else { show('無法自動複製，請手動全選下面內容複製，再貼到 LINE ' + LINE_ID + '：\n\n' + text); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
